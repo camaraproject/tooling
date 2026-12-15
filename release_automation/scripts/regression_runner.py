@@ -470,6 +470,8 @@ _RA_BOT_LOGINS = frozenset({
 })
 _COMMENT_READ_ATTEMPTS = 3
 _COMMENT_READ_RETRY_SECONDS = 5
+_ISSUE_LIST_ATTEMPTS = 12
+_ISSUE_LIST_RETRY_SECONDS = 5
 
 
 def _expected_comments_path() -> Path:
@@ -1489,6 +1491,31 @@ def phase_close_auto_reopen(
     return report
 
 
+def _find_recreated_issue(repo: str, closed_number: int) -> int:
+    """find_release_issue() after a close, until it names another issue than the closed one.
+
+    GitHub's filtered issue list can lag some seconds behind the close and the
+    creation: none, the closed, or both issues are then listed. After the last
+    attempt the result is returned, or its InfrastructureError raised, as is.
+    """
+    for attempt in range(1, _ISSUE_LIST_ATTEMPTS + 1):
+        last = attempt == _ISSUE_LIST_ATTEMPTS
+        try:
+            number = find_release_issue(repo)
+            if number != closed_number or last:
+                return number
+            reason = f"#{closed_number} is still listed as open"
+        except InfrastructureError as exc:
+            if last:
+                raise
+            reason = str(exc)
+        logger.info(
+            "new Release Issue not listed yet (attempt %s/%s): %s", attempt, _ISSUE_LIST_ATTEMPTS, reason,
+        )
+        time.sleep(_ISSUE_LIST_RETRY_SECONDS)
+    raise AssertionError("unreachable")
+
+
 def _restore_release_issue(report: PhaseReport, repo: str, issue_number: int) -> None:
     """Reopen the closed Release Issue if no open one exists, so the next run finds one."""
     try:
@@ -1566,7 +1593,7 @@ def phase_close_recreate(
         return report
 
     try:
-        new_number = find_release_issue(repo)
+        new_number = _find_recreated_issue(repo, issue_number)
     except InfrastructureError as exc:
         report.detail = f"no new Release Issue after closing #{issue_number}: {exc}"
         _restore_release_issue(report, repo, issue_number)

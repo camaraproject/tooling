@@ -1974,8 +1974,34 @@ class TestPhaseCloseRecreate:
         assert "#91" in report.detail
         assert reopened == []
 
-    def test_fail_and_canary_reopens_when_no_new_issue(self, frozen_now):
+    @pytest.mark.parametrize("first_listing", [[], [90], [90, 91]])
+    def test_waits_until_the_issue_list_shows_only_the_new_issue(self, frozen_now, monkeypatch, first_listing):
+        # GitHub's filtered issue list can lag behind the close and the creation
         reopened: list[str] = []
+        sleeps: list[float] = []
+        monkeypatch.setattr("release_automation.scripts.regression_runner.time.sleep", sleeps.append)
+        listings = [first_listing, [91]]
+
+        def listing(_joined):
+            numbers = listings.pop(0) if len(listings) > 1 else listings[0]
+            return [{"number": n, "body": self._MARKER} for n in numbers]
+
+        responses = [
+            (key, listing if key == "labels=release-issue" else value)
+            for key, value in self._responses(open_issues=[], reply=self._REPLY, reopened=reopened)
+        ]
+        with patch("release_automation.scripts.regression_runner.gh", side_effect=_gh_router(responses)):
+            report = phase_close_recreate(
+                "o/r", 90, poll_timeout=10, dry_run=False, expected_titles=_EXPECTED_ALL,
+            )
+        assert report.passed is True, report.detail
+        assert "#91" in report.detail
+        assert sleeps.count(5) == 1  # one retry of the list
+        assert reopened == []
+
+    def test_fail_and_canary_reopens_when_no_new_issue(self, frozen_now, monkeypatch):
+        reopened: list[str] = []
+        monkeypatch.setattr("release_automation.scripts.regression_runner.time.sleep", lambda _s: None)
         with patch(
             "release_automation.scripts.regression_runner.gh",
             side_effect=_gh_router(
