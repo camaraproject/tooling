@@ -143,7 +143,7 @@ class TestTagView:
     def test_describes_the_release(self):
         text = render(tag_view(REPO, "r1.3", "maintenance-release", {"location-verification": "1.0.1"}))
         assert (
-            f"This is release [r1.3]({BASE}/releases/tag/r1.3) of DeviceLocation, a maintenance release, "
+            f"* This is release [r1.3]({BASE}/releases/tag/r1.3) of DeviceLocation, a maintenance release, "
             "with the following API versions:"
         ) in text
         assert "**location-verification 1.0.1**" in text
@@ -184,7 +184,7 @@ class TestUpdateReleaseInfo:
         changed = updater.update_release_info(readme_with_delimiters, *tag_view(REPO, "r2.1", "public-release", {}))
         assert changed is True
         content = Path(readme_with_delimiters).read_text()
-        assert "This is release [r2.1]" in content
+        assert "* This is release [r2.1]" in content
         assert "Old release info" not in content
         assert "# My API" in content
         assert "## Contributing" in content
