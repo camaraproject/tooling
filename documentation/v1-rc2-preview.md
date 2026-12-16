@@ -53,7 +53,7 @@ The switch PR replaces both caller workflows with the `v1-rc2` templates, withou
 | `.github/workflows/camara-validation.yml` | [validation-caller.yml](https://github.com/camaraproject/tooling/blob/v1-rc2/validation/workflows/validation-caller.yml) |
 
 1. Check that the PR changes both files and nothing else. A change of `release-plan.yaml` needs its own PR ([P-022](validation/faq.md#p-022-release-plan-exclusivity)).
-2. Merge it when no release is in progress. If a snapshot or a draft release is active, finish that release first.
+2. Merge it when no release is in progress. If a snapshot or a draft release is active, finish that release first, or return it to PLANNED with `/discard-snapshot <reason>` or `/delete-draft <reason>`.
 
 ## Known limits
 
