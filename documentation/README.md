@@ -30,6 +30,8 @@ Release Automation drives the CAMARA release process from `/create-snapshot` to 
 
 It also supports synchronization of cached `code/common/` files used by validation and API definitions. See the CAMARA Validation FAQ entry for `[P-021]` when a validation result reports that `code/common/` is missing or out of sync.
 
+Selected repositories use the next release candidate as pilots: [v1-rc2 preview](v1-rc2-preview.md) describes what is different and how to switch.
+
 ## Future tooling area
 
 Reserved for later user-facing documentation about other shared tooling in CAMARA API repositories.

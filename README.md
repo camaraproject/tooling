@@ -42,9 +42,10 @@ This repository provides:
 
 ## Current Content
 
-The repository ships one active consumption line:
+The repository ships two active consumption lines:
 
-* **v1-rc** — unified validation framework (linting, validation, release automation) in release candidate phase. All active CAMARA API repositories use v1-rc.
+* **v1-rc** — unified validation framework (linting, validation, release automation) in release candidate phase. CAMARA API repositories use v1-rc, except for the v1-rc2 pilots.
+* **v1-rc2** — the next release candidate, in use by selected pilot repositories. It adds maintenance releases and changes some release steps. See the [v1-rc2 preview](documentation/v1-rc2-preview.md).
 
 The historical **v0** tag covered legacy PR linting only. Active CAMARA API repositories have disabled v0 callers; the tag is retained only for compatibility with old references and is not advanced for new releases.
 
@@ -139,7 +140,8 @@ tooling/
 
 * **[`VERSION.yaml`](VERSION.yaml)** — records the current numbered tooling release version.
 * **[`CHANGELOG.md`](CHANGELOG.md)** — records numbered release notes and links to GitHub comparisons.
-* **`v1-rc`** — floating lightweight tag covering the validation and release automation framework v1 release candidate. This is the active consumption line for CAMARA API repositories.
+* **`v1-rc`** — floating lightweight tag covering the validation and release automation framework v1 release candidate. This is the active consumption line for CAMARA API repositories outside the `v1-rc2` pilots.
+* **`v1-rc2`** — floating lightweight tag on the `release-automation-refactor` branch, for pilot repositories only. See the [v1-rc2 preview](documentation/v1-rc2-preview.md).
 * **Numbered release tags** — immutable tags such as `v0.11.2` mark release points on `main`.
 * **`v0`** — retired legacy linting tag. It is kept for historical compatibility and is not advanced for new releases.
 * **`main`** — active development branch.
