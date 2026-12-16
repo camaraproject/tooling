@@ -82,8 +82,7 @@ A release from a `maintenance/rX` branch cannot be continued on `v1-rc`.
 ## What comes next
 
 1. The pilots complete a few releases on `v1-rc2`.
-2. `v1-rc` moves to the same version. All repositories then get the changes described above. To use maintenance branches, they also need the new caller workflows.
-3. `v1` replaces both release candidates. Repositories on `v1-rc2` move to `v1` directly.
+2. The other repositories get the new version after the pilots. How they switch will be announced.
 
 There is no date for these steps yet.
 
