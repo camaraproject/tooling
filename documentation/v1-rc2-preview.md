@@ -26,7 +26,7 @@ Release Management opens a pull request with the switch in selected repositories
 | `/sync-issue` on the Release Issue | The reply stays at "Processing" | Replies with the result. If a step after the publication failed, for example the post-release sync PR, it runs these steps again |
 | Summary of a Release Automation run | Only in a few cases, for example for the validation before a snapshot | Every run shows what started it, the release and its state, and what it did or why it stopped |
 
-For alpha and rc releases, the approvals on the Release PR are now the last check before publication. Complete the CHANGELOG before you merge.
+For alpha and rc releases, the approvals on the Release PR are now the last check before publication.
 
 In CAMARA Validation, two checks for maintenance releases are new, [P-041](https://github.com/camaraproject/tooling/blob/v1-rc2/documentation/validation/faq.md#p-041-release-cycle) and [P-042](https://github.com/camaraproject/tooling/blob/v1-rc2/documentation/validation/faq.md#p-042-maintenance-api-versions). The checks of API definitions and test files are the same.
 
@@ -53,25 +53,7 @@ The switch PR replaces both caller workflows with the `v1-rc2` templates, withou
 | `.github/workflows/camara-validation.yml` | [validation-caller.yml](https://github.com/camaraproject/tooling/blob/v1-rc2/validation/workflows/validation-caller.yml) |
 
 1. Check that the PR changes both files and nothing else. A change of `release-plan.yaml` needs its own PR ([P-022](validation/faq.md#p-022-release-plan-exclusivity)).
-2. Merge it. You can do this at any time, also during a release.
-
-### If a snapshot is active
-
-The snapshot branch keeps the `v1-rc` workflows it was created with. For this one release:
-
-- The validation of the Release PR and its merge still run on `v1-rc`. The merge creates a draft release, also for alpha and rc, even if the Release Issue says that it publishes the release.
-- Publish the draft with `/publish-release --confirm rX.Y`. All commands on the Release Issue already run on `v1-rc2`.
-
-To use `v1-rc2` for the whole release instead, post `/discard-snapshot <reason>` and then `/create-snapshot` after the switch.
-
-## How to go back
-
-Going back is possible, but not tested. Please [open an issue](#help-and-problems) first.
-
-1. Return an active release to PLANNED with `/discard-snapshot <reason>` or `/delete-draft <reason>`. Otherwise its snapshot branch stays on `v1-rc2`.
-2. Revert the switch PR, so that both files are back on `v1-rc`.
-
-A release from a `maintenance/rX` branch cannot be continued on `v1-rc`.
+2. Merge it when no release is in progress. If a snapshot or a draft release is active, finish that release first.
 
 ## Known limits
 
