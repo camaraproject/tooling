@@ -10,6 +10,7 @@ Release Management opens a pull request with the switch in selected repositories
 
 - **You received a switch PR:** review and merge it, or close it if your team prefers to stay on `v1-rc`.
 - **You did not receive one:** you don't need to do anything. Please don't prepare the switch yourself.
+- **Your repository was created with the `v1-rc2` workflows:** new API repositories start on `v1-rc2`. You don't need to switch, and this page applies to your releases.
 - **You need a maintenance release and have no switch PR:** [open an issue](#help-and-problems). Maintenance releases need `v1-rc2`.
 
 ## What is different from v1-rc
