@@ -84,6 +84,10 @@ step (2–4 above), but the check logic itself lives in that engine's native con
 
 ## Running validation locally
 
+Setup and output are described for API repository users in
+[Local validation runs](../../documentation/validation/local-runs.md). This section covers
+what matters when working on the framework itself.
+
 To see the full verdict for an API repository before opening a PR, run the orchestrator
 against a local clone:
 
