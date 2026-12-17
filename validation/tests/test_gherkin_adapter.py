@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import json
+import ntpath
 import subprocess
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
 
+from validation.engines import gherkin_adapter
 from validation.engines.gherkin_adapter import (
     DEFAULT_LEVEL,
     ENGINE_NAME,
@@ -91,6 +94,16 @@ class TestNormalizeFileErrors:
         }
         findings = normalize_file_errors(entry, "/workspace/project")
         assert findings[0]["path"] == "code/Test_definitions/api.feature"
+
+    def test_windows_path_is_reported_with_forward_slashes(self, monkeypatch):
+        monkeypatch.setattr(gherkin_adapter, "os", SimpleNamespace(path=ntpath, sep="\\"))
+        entry = {
+            "filePath": r"C:\repo\code\Test_definitions\api.feature",
+            "errors": [{"message": "m", "rule": "r", "line": 1}],
+        }
+        findings = normalize_file_errors(entry, r"C:\repo")
+        assert findings[0]["path"] == "code/Test_definitions/api.feature"
+        assert findings[0]["api_name"] == "api"
 
     def test_missing_fields_use_defaults(self):
         entry = {

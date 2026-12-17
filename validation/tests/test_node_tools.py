@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -80,3 +82,37 @@ class TestSpectralHelpers:
         monkeypatch.setenv("CAMARA_NODE_MODULES", str(install))
 
         assert node_tools.bin_dir() == install / ".bin"
+
+
+class TestCommand:
+    @staticmethod
+    def _on_windows(monkeypatch):
+        # Patch the module's view only: pathlib reads the real ``os.name``.
+        monkeypatch.setattr(
+            node_tools, "os", SimpleNamespace(name="nt", environ=os.environ)
+        )
+
+    def test_plain_name_outside_windows(self, tmp_path, monkeypatch):
+        install = _make_install(tmp_path)
+        (install / ".bin" / "spectral.cmd").write_text("", encoding="utf-8")
+        monkeypatch.setenv("CAMARA_NODE_MODULES", str(install))
+        monkeypatch.setattr(
+            node_tools, "os", SimpleNamespace(name="posix", environ=os.environ)
+        )
+
+        assert node_tools.command("spectral") == "spectral"
+
+    def test_cmd_file_on_windows(self, tmp_path, monkeypatch):
+        install = _make_install(tmp_path)
+        shim = install / ".bin" / "spectral.cmd"
+        shim.write_text("", encoding="utf-8")
+        monkeypatch.setenv("CAMARA_NODE_MODULES", str(install))
+        self._on_windows(monkeypatch)
+
+        assert node_tools.command("spectral") == str(shim)
+
+    def test_plain_name_on_windows_without_cmd_file(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("CAMARA_NODE_MODULES", str(_make_install(tmp_path)))
+        self._on_windows(monkeypatch)
+
+        assert node_tools.command("spectral") == "spectral"

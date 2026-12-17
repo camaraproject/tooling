@@ -38,6 +38,19 @@ def bin_dir() -> Path:
     return node_modules_dir() / ".bin"
 
 
+def command(name: str) -> str:
+    """Return the command that starts the Node tool *name*.
+
+    npm installs the tools as ``.cmd`` files on Windows, which ``subprocess``
+    does not find by bare name. Elsewhere the name is resolved on ``PATH``.
+    """
+    if os.name == "nt":
+        shim = bin_dir() / f"{name}.cmd"
+        if shim.is_file():
+            return str(shim)
+    return name
+
+
 def spectral_bin() -> Path:
     """Return the path of the Spectral executable in the resolved install."""
     return bin_dir() / "spectral"

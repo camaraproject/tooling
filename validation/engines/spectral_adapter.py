@@ -21,6 +21,8 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import List, Optional
 
+from . import node_tools
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -374,7 +376,7 @@ def run_spectral(
         os.close(fd)
 
         cmd = [
-            "spectral",
+            node_tools.command("spectral"),
             "lint",
             "--format", "json",
             "--quiet",
