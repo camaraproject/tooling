@@ -41,7 +41,7 @@ A maintenance release patches a release cycle `rX` that already has a public rel
 
 A maintenance branch has its own `release-plan.yaml` and its own Release Issue, so `main` can continue with the next cycle.
 
-The slides of the [Release Process Update](https://github.com/camaraproject/ReleaseManagement/blob/main/documentation/SupportingDocuments/2026-10-27_CAMARA_Release_Process_Refactor_Update.pdf) show both cases with examples. They are older than the publication of alpha and rc releases on merge and the new README information; for these, this page applies.
+The slides of the [Release Process Update](https://github.com/camaraproject/ReleaseManagement/blob/main/documentation/SupportingDocuments/2026-12-17_CAMARA_Release_Process_Update_TSC.pdf) show both cases with examples.
 
 ## How to switch
 
