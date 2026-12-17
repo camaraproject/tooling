@@ -17,9 +17,18 @@ git clone --branch <tag> https://github.com/camaraproject/tooling.git
 cd tooling
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-(cd validation && npm ci)
+python -m pip install -r requirements.txt
+npm ci --prefix validation
 ```
+
+On Windows, either follow these steps unchanged in [WSL](https://learn.microsoft.com/windows/wsl/install), or use PowerShell and replace the two `.venv` lines with:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+If a PowerShell run reports `Spectral CLI not found`, the tag does not support Windows directly yet. Use WSL in that case.
 
 To update later, run the following in the `tooling` directory, then repeat the two install commands:
 
@@ -35,7 +44,7 @@ git checkout <tag>
 In the `tooling` directory, with the virtual environment active:
 
 ```bash
-python3 validation/scripts/validate_local.py <path-to-your-api-repository>
+python validation/scripts/validate_local.py <path-to-your-api-repository>
 ```
 
 The run checks the files as they are in your clone, using the checked-out branch and the repository's `release-plan.yaml`.
