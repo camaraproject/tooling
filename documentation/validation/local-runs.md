@@ -44,14 +44,14 @@ git checkout <tag>
 In the `tooling` directory, with the virtual environment active:
 
 ```bash
-python validation/scripts/validate_local.py <path-to-your-api-repository>
+python validation/scripts/validate_local.py <path-to-your-api-repository> --out <output-directory>
 ```
 
-The run checks the files as they are in your clone, using the checked-out branch and the repository's `release-plan.yaml`.
+The run checks the files as they are in your clone, using the checked-out branch and the repository's `release-plan.yaml`. `--out` is optional; without it, the results go to a new temporary folder.
 
 ## Where to see the report
 
-The terminal shows the result and the problems per file, with line, severity, and rule code. The last line names the folder with `summary.json`, `findings.json`, and `findings.tsv`. Use `--out <dir>` to choose that folder.
+The terminal shows the result and the problems per file, with line, severity, and rule code. The last line names the folder with `summary.json`, `findings.json`, and `findings.tsv`: `<output-directory>/diagnostics`.
 
 | Exit code | Meaning |
 |---|---|
