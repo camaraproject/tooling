@@ -28,6 +28,7 @@ The run appears in the **Actions** list. Open it and use the **Summary** tab to 
 
 ## Related
 
+- [Local validation runs](local-runs.md) — run validation on your own machine
 - [Where to see validation results](where-to-see-results.md)
 - [Validation on pull requests](pull-requests.md)
 - [Validation problem messages](problem-messages.md)
