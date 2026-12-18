@@ -161,7 +161,7 @@ def _expand_globs(patterns: Sequence[str], cwd: Path) -> List[str]:
     expanded: List[str] = []
     for pattern in patterns:
         matches = sorted(cwd.glob(pattern))
-        expanded.extend(str(m.relative_to(cwd)) for m in matches)
+        expanded.extend(m.relative_to(cwd).as_posix() for m in matches)
     return expanded
 
 

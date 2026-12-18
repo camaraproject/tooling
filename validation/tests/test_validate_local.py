@@ -66,6 +66,7 @@ class TestBuildEnv:
         assert env["VALIDATION_EVENT_NAME"] == "workflow_dispatch"
         assert env["VALIDATION_TOOLING_PATH"] == str(_ROOT)
         assert env["VALIDATION_OUTPUT_DIR"] == str(out)
+        assert env["PYTHONUTF8"] == "1"
 
     def test_node_tools_on_path(self, tmp_path, monkeypatch):
         install = tmp_path / "nm"
