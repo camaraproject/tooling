@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
+from validation.engines import spectral_adapter
 from validation.engines.spectral_adapter import (
     DEFAULT_RULESET,
     ENGINE_NAME,
@@ -169,6 +170,25 @@ class TestNormalizePath:
 # ---------------------------------------------------------------------------
 # TestNormalizeMessage
 # ---------------------------------------------------------------------------
+
+
+class TestNormalizeWindowsPaths:
+    ROOT = r"C:\Users\dev\ContractInsights"
+
+    def test_drive_letter_case_and_separators(self, monkeypatch):
+        monkeypatch.setattr(spectral_adapter, "_WINDOWS", True)
+        source = "c:/Users/dev/ContractInsights/code/API_definitions/api.yaml"
+        assert _normalize_path(source, self.ROOT) == "code/API_definitions/api.yaml"
+
+    def test_message_path_stripped(self, monkeypatch):
+        monkeypatch.setattr(spectral_adapter, "_WINDOWS", True)
+        message = "missing @ 'c:/Users/dev/ContractInsights/code/common/x.yaml'"
+        assert _normalize_message(message, self.ROOT) == "missing @ 'code/common/x.yaml'"
+
+    def test_case_still_matters_outside_windows(self, monkeypatch):
+        monkeypatch.setattr(spectral_adapter, "_WINDOWS", False)
+        source = "/home/runner/work/repo/Repo/code/api.yaml"
+        assert _normalize_path(source, "/home/runner/work/Repo/Repo") == source
 
 
 class TestNormalizeMessage:
