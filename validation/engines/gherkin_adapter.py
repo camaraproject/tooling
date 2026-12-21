@@ -18,6 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import List, Optional, Sequence
 
+from . import node_tools
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -78,7 +80,7 @@ def normalize_file_errors(file_entry: dict, cwd: str) -> List[dict]:
 
     # Relativize: strip cwd prefix to get repo-relative path.
     try:
-        rel_path = os.path.relpath(abs_path, cwd)
+        rel_path = os.path.relpath(abs_path, cwd).replace(os.sep, "/")
     except ValueError:
         # On Windows, relpath raises ValueError for different drives.
         rel_path = abs_path
@@ -186,7 +188,7 @@ def run_gplint(
         return GherkinResult(findings=[], success=True)
 
     cmd = [
-        LINTER_NAME,
+        node_tools.command(LINTER_NAME),
         "--format", "json",
         "--config", str(config_path),
         *files,

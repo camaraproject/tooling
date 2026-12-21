@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import PureWindowsPath
 from unittest.mock import patch
 
 import pytest
@@ -10,6 +11,7 @@ import pytest
 from validation.engines.yamllint_adapter import (
     ENGINE_NAME,
     YamllintResult,
+    _expand_globs,
     derive_api_name,
     map_severity,
     parse_parsable_line,
@@ -156,6 +158,16 @@ class TestParseYamllintOutput:
 # ---------------------------------------------------------------------------
 # TestRunYamllint
 # ---------------------------------------------------------------------------
+
+
+class TestExpandGlobs:
+    def test_windows_paths_use_forward_slashes(self):
+        class WindowsRepo(PureWindowsPath):
+            def glob(self, pattern):
+                return [self / "code" / "API_definitions" / "api.yaml"]
+
+        files = _expand_globs(["code/API_definitions/*.yaml"], WindowsRepo(r"C:\repo"))
+        assert files == ["code/API_definitions/api.yaml"]
 
 
 class TestRunYamllint:

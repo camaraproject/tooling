@@ -15,11 +15,14 @@ import glob as glob_mod
 import json
 import logging
 import os
+import re
 import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import List, Optional
+
+from . import node_tools
 
 logger = logging.getLogger(__name__)
 
@@ -161,6 +164,19 @@ def select_ruleset_path(
     return fallback
 
 
+# On Windows the repository root arrives as ``C:\\...`` while Spectral reports
+# ``c:/...``: there, separators are interchangeable and case is ignored.
+_WINDOWS = os.name == "nt"
+
+
+def _root_prefix(repo_root: str) -> "re.Pattern[str]":
+    """Return a pattern matching *repo_root* followed by a separator."""
+    sep = r"[\\/]" if _WINDOWS else "/"
+    parts = re.split(sep, repo_root.rstrip("/\\" if _WINDOWS else "/"))
+    flags = re.IGNORECASE if _WINDOWS else 0
+    return re.compile(sep.join(re.escape(p) for p in parts) + sep, flags)
+
+
 def _normalize_path(source: str, repo_root: Optional[str] = None) -> str:
     """Strip repo-root prefix from an absolute path to make it repo-relative.
 
@@ -172,9 +188,9 @@ def _normalize_path(source: str, repo_root: Optional[str] = None) -> str:
     """
     if not source or not repo_root:
         return source
-    root = repo_root.rstrip("/") + "/"
-    if source.startswith(root):
-        return source[len(root):]
+    match = _root_prefix(repo_root).match(source)
+    if match:
+        return source[match.end():]
     return source
 
 
@@ -189,8 +205,7 @@ def _normalize_message(message: str, repo_root: Optional[str] = None) -> str:
     """
     if not message or not repo_root:
         return message
-    root = repo_root.rstrip("/") + "/"
-    return message.replace(root, "")
+    return _root_prefix(repo_root).sub("", message)
 
 
 def _is_resolver_artifact(schema_path: Optional[str]) -> bool:
@@ -374,7 +389,7 @@ def run_spectral(
         os.close(fd)
 
         cmd = [
-            "spectral",
+            node_tools.command("spectral"),
             "lint",
             "--format", "json",
             "--quiet",

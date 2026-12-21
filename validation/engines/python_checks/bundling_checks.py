@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import List
 
 from validation.context import ValidationContext
+from validation.engines import node_tools
 
 from ._types import make_finding
 
@@ -56,7 +57,7 @@ def check_component_renaming_conflict(
         try:
             result = subprocess.run(
                 [
-                    "redocly", "bundle", spec_file,
+                    node_tools.command("redocly"), "bundle", spec_file,
                     "--component-renaming-conflicts-severity=error",
                     "-o", str(Path(tmp) / "bundled.yaml"),
                 ],

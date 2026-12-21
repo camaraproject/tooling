@@ -79,6 +79,8 @@ def build_env(
             "PATH": os.pathsep.join(filter(None, [str(node_tools.bin_dir()), env.get("PATH")])),
             "NODE_PATH": str(node_tools.node_modules_dir()),
             "PYTHONPATH": str(TOOLING_ROOT),
+            # Windows otherwise reads and writes text in its legacy code page.
+            "PYTHONUTF8": "1",
             "VALIDATION_REPO_PATH": str(repo_path.resolve()),
             "VALIDATION_REPO_NAME": name,
             "VALIDATION_REPO_OWNER": name.split("/", 1)[0],
