@@ -59,6 +59,8 @@ A single lightweight tag (`v1-rc`) covers:
 
 See the [release candidate documentation](https://github.com/camaraproject/tooling/blob/main/documentation/README.md) for linting and validation, and the [Release Process Guide](https://github.com/camaraproject/ReleaseManagement/blob/main/documentation/README.md) (in ReleaseManagement) for release automation.
 
+To run CAMARA Validation against a local API repository clone, see [Local validation runs](documentation/validation/local-runs.md).
+
 ### v0 (retired legacy)
 
 v0 shipped linting only and is retired. **There is no v0 release automation**, Release Management no longer supports manual releases, and active repositories should not use v0 caller workflows.
@@ -150,7 +152,7 @@ tooling/
 
 Maintained by **Commonalities Working Group**.
 
-To add or modify a CAMARA Validation check, start with the [contributor guide](validation/docs/contributor-guide.md) and the [architecture overview](validation/docs/architecture-overview.md). To run CAMARA Validation against a local API repository clone, see [Running validation locally](validation/docs/contributor-guide.md#running-validation-locally).
+To add or modify a CAMARA Validation check, start with the [contributor guide](validation/docs/contributor-guide.md) and the [architecture overview](validation/docs/architecture-overview.md).
 
 * Meetings of the working group are held virtually
   * Schedule: see [Commonalities Working Group wiki page](https://lf-camaraproject.atlassian.net/wiki/x/_QPe)

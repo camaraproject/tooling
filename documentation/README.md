@@ -23,6 +23,7 @@ CAMARA Validation checks API definitions, test files, and release planning files
 ### Checking manually
 
 - [Run validation manually](validation/manual-runs.md)
+- [Run validation on your own machine](validation/local-runs.md)
 
 ## Release Automation
 

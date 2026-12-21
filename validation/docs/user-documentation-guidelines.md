@@ -58,6 +58,7 @@ tooling/
 │       ├── release-snapshots.md
 │       ├── release-prs.md
 │       ├── manual-runs.md
+│       ├── local-runs.md
 │       ├── bundled-api-definitions.md
 │       ├── problem-messages.md
 │       └── faq.md
@@ -119,6 +120,7 @@ CAMARA Validation checks API definitions, test files, and release planning files
 | Understand validation on a Release PR | `validation/release-prs.md` |
 | Preview the bundled API definition with resolved `$ref`s | `validation/bundled-api-definitions.md` |
 | Run validation manually | `validation/manual-runs.md` |
+| Run validation on my own machine | `validation/local-runs.md` |
 
 ## Future tooling area
 
@@ -219,6 +221,18 @@ Cover:
 - what users can and cannot infer from a manual run
 
 Keep this page short until manual-run behavior becomes a common user path.
+
+### `local-runs.md`
+
+Purpose: explain how to run validation against a local API repository clone.
+
+Cover:
+
+- prerequisites and setup
+- the command, its output, and its exit codes
+- how a local run differs from a PR check
+
+Do not name a specific tooling tag or tool version. Link to the README Release Information and the validation workflow instead.
 
 ### `bundled-api-definitions.md`
 
