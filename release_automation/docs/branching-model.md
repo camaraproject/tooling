@@ -1,12 +1,14 @@
 # Branching and Versioning Model
 
-**Last Updated**: 2026-10-27
+**Last Updated**: 2026-12-22
 
 `tooling/main` is the only long-lived branch. All development happens on fork branches that merge into `main` via pull request.
 
 ## 1. v1-rc — RA + VF release candidate (current)
 
 `v1-rc` is a floating lightweight tag on `main` covering the unified validation framework and release automation. API repositories pin `@v1-rc` from their caller workflows. The tag advances after each change is validated against the gates below.
+
+With the merge of `release-automation-refactor`, `v1-rc` stays on the previous version and no longer follows `main`. Until its support ends, it gets only fixes for faults that block a pull request or a release, and for security or platform problems. Each fix is made on `main` first and then cherry-picked to a branch cut from the `v1-rc` commit. The tag moves after Tooling CI and a validation regression run on ReleaseTest pinned to that branch; a release-automation change also needs the manual end-to-end test. The tag is deleted once no caller workflow uses it. `v1-rc2` follows `main`, and the tag-move gates below apply to it.
 
 ### Tag-move gates
 
@@ -33,7 +35,7 @@ The Release Automation Regression canary is publish-free — it does not exercis
 
 ## 2. v1 — GA (planned)
 
-When `v1-rc` has soaked sufficiently in production, it is promoted to `v1` (with semver `v1.0.0`). API repository callers transition from `@v1-rc` to `@v1` via campaign. The legacy `v0` tag remains available for repositories not yet onboarded to v1.
+`v1` is tagged with semver `v1.0.0` after the merge of `release-automation-refactor`. Repositories on `@v1-rc` switch directly to `@v1` with one pull request that replaces both caller workflows. Repositories on `@v1-rc2` switch in the same way. The legacy `v0` tag remains available for repositories not yet onboarded to v1.
 
 ## 3. Feature development
 
@@ -64,6 +66,6 @@ Two long-lived feature branches preceded the current single-branch model, and a 
 
 - **`release-automation`** — release-automation development. Merged into `main` 2026-03-27 ([#135](https://github.com/camaraproject/tooling/pull/135)); the `ra-v1-rc` tag was retired with the merge.
 - **`validation-framework`** — validation framework and release-automation integration. Merged into `main` 2026-05-05 ([#260](https://github.com/camaraproject/tooling/pull/260)). The unified `v1-rc` tag spanned the merge unchanged.
-- **`release-automation-refactor`** *(pending until the exit merge)* — `release-automation-reusable.yml` restructured into four Python-backed phase jobs (`plan`, `snapshot`, `act`, `finalize`). Consumed through the floating tag `v1-rc2` and validated by the branch's own RA canary on [`camaraproject/ReleaseTest2`](https://github.com/camaraproject/ReleaseTest2). Merge date and pull request are recorded here when it merges into `main`; `v1-rc` moves to the merge and the branch is deleted; `v1-rc2` stays and follows `main`, so callers pinned to `@v1-rc2` keep working until `v1` takes over.
+- **`release-automation-refactor`** *(pending until the exit merge)* — `release-automation-reusable.yml` restructured into four Python-backed phase jobs (`plan`, `snapshot`, `act`, `finalize`). Consumed through the floating tag `v1-rc2` and validated by the branch's own RA canary on [`camaraproject/ReleaseTest2`](https://github.com/camaraproject/ReleaseTest2). Merge date and pull request are recorded here when it merges into `main`. The branch is then deleted; `v1-rc` stays on the previous version, and `v1-rc2` follows `main`, so callers pinned to `@v1-rc2` keep working until `v1` takes over.
 
 The first two branches are retired.
